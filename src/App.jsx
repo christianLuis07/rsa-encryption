@@ -10,6 +10,7 @@ import {
   Zap,
   Hash,
   FileText,
+  AlertTriangle,
 } from 'lucide-react';
 
 // Fungsi GCD
@@ -161,7 +162,7 @@ export default function App() {
     setN(nVal);
     setPhi(phiVal);
     setMaxDigits(getMaxDigits(nVal));
-    setSuccess(`✅ n = ${nVal}, φ(n) = ${phiVal}`);
+    setSuccess(`n = ${nVal}, φ(n) = ${phiVal}`);
     setStep(2);
   };
 
@@ -187,7 +188,7 @@ export default function App() {
     try {
       const dVal = modInverse(eNum, phi);
       setD(dVal);
-      setSuccess(`✅ Private key berhasil dihitung! d = ${dVal}`);
+      setSuccess(`Private key berhasil dihitung! d = ${dVal}`);
       setStep(3);
     } catch (err) {
       setError('Gagal menghitung invers modular');
@@ -211,7 +212,7 @@ export default function App() {
     }
 
     setBlockSize(blockSizeNum.toString());
-    setSuccess(`✅ Ukuran blok: ${blockSizeNum} digit`);
+    setSuccess(`Ukuran blok: ${blockSizeNum} digit`);
     setStep(4);
   };
 
@@ -249,9 +250,9 @@ export default function App() {
     setPlaintext(decryptedText);
 
     if (decryptedText === message) {
-      setSuccess('✅ SUKSES! Enkripsi dan dekripsi berhasil.');
+      setSuccess('SUKSES! Enkripsi dan dekripsi berhasil.');
     } else {
-      setError('⚠️ Hasil dekripsi tidak sama dengan plaintext asli.');
+      setError('Hasil dekripsi tidak sama dengan plaintext asli.');
     }
 
     setStep(5);
@@ -277,28 +278,28 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#313647] via-[#435663] to-[#A3B087] py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#313647] via-[#435663] to-[#A3B087] py-4 sm:py-8 px-3 sm:px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-4">
-            <Lock className="w-12 h-12 text-[#A3B087] mr-3" />
-            <h1 className="text-4xl font-bold text-[#FFF8D4]">
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="flex items-center justify-center mb-3 sm:mb-4">
+            <Lock className="w-8 h-8 sm:w-12 sm:h-12 text-[#A3B087] mr-2 sm:mr-3" />
+            <h1 className="text-2xl sm:text-4xl font-bold text-[#FFF8D4]">
               RSA Encryption
             </h1>
           </div>
-          <p className="text-[#FFF8D4]/80 text-lg">
+          <p className="text-[#FFF8D4]/80 text-sm sm:text-lg px-2">
             Enkripsi dan Dekripsi Pesan dengan Algoritma RSA
           </p>
         </div>
 
         {/* Progress Steps */}
-        <div className="bg-[#313647]/50 backdrop-blur-lg rounded-2xl p-6 mb-6">
+        <div className="bg-[#313647]/50 backdrop-blur-lg rounded-xl sm:rounded-2xl p-3 sm:p-6 mb-4 sm:mb-6">
           <div className="flex items-center justify-between">
             {[1, 2, 3, 4, 5].map((s) => (
               <div key={s} className="flex items-center">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
+                  className={`w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-xs sm:text-base ${
                     step >= s
                       ? 'bg-[#A3B087] text-[#313647]'
                       : 'bg-white/10 text-[#FFF8D4]/40'
@@ -308,7 +309,7 @@ export default function App() {
                 </div>
                 {s < 5 && (
                   <div
-                    className={`w-12 h-1 mx-2 ${
+                    className={`w-6 sm:w-12 h-1 mx-1 sm:mx-2 ${
                       step > s ? 'bg-[#A3B087]' : 'bg-white/10'
                     }`}
                   />
@@ -316,7 +317,7 @@ export default function App() {
               </div>
             ))}
           </div>
-          <div className="flex justify-between mt-3 text-xs text-[#FFF8D4]/70">
+          <div className="flex justify-between mt-2 sm:mt-3 text-[9px] sm:text-xs text-[#FFF8D4]/70 px-1">
             <span>Kunci</span>
             <span>Nilai e</span>
             <span>Blok</span>
@@ -326,66 +327,66 @@ export default function App() {
         </div>
 
         {/* Main Content */}
-        <div className="bg-[#313647]/50 backdrop-blur-lg rounded-2xl p-8 shadow-2xl">
+        <div className="bg-[#313647]/50 backdrop-blur-lg rounded-xl sm:rounded-2xl p-4 sm:p-8 shadow-2xl">
           {error && (
-            <div className="mb-6 p-4 bg-red-500/20 border border-red-500 rounded-lg flex items-start">
-              <XCircle className="w-5 h-5 text-red-300 mr-3 mt-0.5 flex-shrink-0" />
-              <p className="text-red-200">{error}</p>
+            <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-red-500/20 border border-red-500 rounded-lg flex items-start">
+              <XCircle className="w-4 h-4 sm:w-5 sm:h-5 text-red-300 mr-2 sm:mr-3 mt-0.5 flex-shrink-0" />
+              <p className="text-red-200 text-sm sm:text-base">{error}</p>
             </div>
           )}
 
           {success && (
-            <div className="mb-6 p-4 bg-green-500/20 border border-green-500 rounded-lg flex items-start">
-              <CheckCircle className="w-5 h-5 text-green-300 mr-3 mt-0.5 flex-shrink-0" />
-              <p className="text-green-200">{success}</p>
+            <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-green-500/20 border border-green-500 rounded-lg flex items-start">
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-300 mr-2 sm:mr-3 mt-0.5 flex-shrink-0" />
+              <p className="text-green-200 text-sm sm:text-base">{success}</p>
             </div>
           )}
 
           {/* Step 1 */}
           {step === 1 && (
             <div>
-              <h2 className="text-2xl font-bold text-[#FFF8D4] mb-4 flex items-center">
-                <Info className="w-6 h-6 mr-2 text-[#A3B087]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                <Info className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />
                 Langkah 1: Masukkan Bilangan Prima
               </h2>
-              <p className="text-[#FFF8D4]/80 mb-6">
+              <p className="text-[#FFF8D4]/80 mb-4 sm:mb-6 text-sm sm:text-base">
                 Masukkan dua bilangan prima p dan q. Semakin besar nilai p dan
                 q, semakin kuat enkripsinya.
               </p>
 
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
-                  <label className="block text-[#FFF8D4] mb-2 font-semibold">
+                  <label className="block text-[#FFF8D4] mb-2 font-semibold text-sm sm:text-base">
                     Bilangan Prima p:
                   </label>
                   <input
                     type="number"
                     value={p}
                     onChange={(e) => setP(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087]"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087] text-sm sm:text-base"
                     placeholder="Contoh: 61"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#FFF8D4] mb-2 font-semibold">
+                  <label className="block text-[#FFF8D4] mb-2 font-semibold text-sm sm:text-base">
                     Bilangan Prima q:
                   </label>
                   <input
                     type="number"
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087]"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087] text-sm sm:text-base"
                     placeholder="Contoh: 53"
                   />
                 </div>
 
                 <button
                   onClick={handleStep1}
-                  className="w-full bg-[#A3B087] hover:bg-[#939D77] text-[#313647] font-bold py-3 px-6 rounded-lg transition-all duration-200 flex items-center justify-center"
+                  className="w-full bg-[#A3B087] hover:bg-[#939D77] text-[#313647] font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 flex items-center justify-center text-sm sm:text-base"
                 >
                   Lanjut ke Step 2
-                  <ArrowRight className="w-5 h-5 ml-2" />
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
                 </button>
               </div>
             </div>
@@ -394,43 +395,45 @@ export default function App() {
           {/* Step 2 */}
           {step === 2 && (
             <div>
-              <h2 className="text-2xl font-bold text-[#FFF8D4] mb-4 flex items-center">
-                <Info className="w-6 h-6 mr-2 text-[#A3B087]" />
-                Langkah 2: Masukkan Nilai e (Public Exponent)
+              <h2 className="text-xl sm:text-2xl font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                <Info className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />
+                <span className="text-sm sm:text-2xl">
+                  Langkah 2: Masukkan Nilai e (Public Exponent)
+                </span>
               </h2>
-              <p className="text-[#FFF8D4]/80 mb-4">
+              <p className="text-[#FFF8D4]/80 mb-3 sm:mb-4 text-sm sm:text-base">
                 Nilai e harus relatif prima dengan φ(n) = {phi}
               </p>
 
-              <div className="bg-[#435663]/30 p-4 rounded-lg mb-6">
-                <p className="text-[#FFF8D4]">
+              <div className="bg-[#435663]/30 p-3 sm:p-4 rounded-lg mb-4 sm:mb-6">
+                <p className="text-[#FFF8D4] text-sm sm:text-base break-words">
                   <strong>n =</strong> {n}
                 </p>
-                <p className="text-[#FFF8D4]">
+                <p className="text-[#FFF8D4] text-sm sm:text-base break-words">
                   <strong>φ(n) =</strong> {phi}
                 </p>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
-                  <label className="block text-[#FFF8D4] mb-2 font-semibold">
+                  <label className="block text-[#FFF8D4] mb-2 font-semibold text-sm sm:text-base">
                     Nilai e:
                   </label>
                   <input
                     type="number"
                     value={e}
                     onChange={(e) => setE(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087]"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087] text-sm sm:text-base"
                     placeholder="Contoh: 17"
                   />
                 </div>
 
                 <button
                   onClick={handleStep2}
-                  className="w-full bg-[#A3B087] hover:bg-[#939D77] text-[#313647] font-bold py-3 px-6 rounded-lg transition-all duration-200 flex items-center justify-center"
+                  className="w-full bg-[#A3B087] hover:bg-[#939D77] text-[#313647] font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 flex items-center justify-center text-sm sm:text-base"
                 >
                   Hitung Private Key
-                  <ArrowRight className="w-5 h-5 ml-2" />
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
                 </button>
               </div>
             </div>
@@ -439,40 +442,40 @@ export default function App() {
           {/* Step 3 */}
           {step === 3 && (
             <div>
-              <h2 className="text-2xl font-bold text-[#FFF8D4] mb-4 flex items-center">
-                <Info className="w-6 h-6 mr-2 text-[#A3B087]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                <Info className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />
                 Langkah 3: Tentukan Ukuran Blok
               </h2>
-              <p className="text-[#FFF8D4]/80 mb-4">
+              <p className="text-[#FFF8D4]/80 mb-3 sm:mb-4 text-sm sm:text-base">
                 Ukuran blok menentukan berapa digit yang akan diproses
                 sekaligus.
               </p>
 
-              <div className="bg-[#435663]/30 p-4 rounded-lg mb-6 space-y-2">
-                <p className="text-[#FFF8D4]">
+              <div className="bg-[#435663]/30 p-3 sm:p-4 rounded-lg mb-4 sm:mb-6 space-y-2">
+                <p className="text-[#FFF8D4] text-sm sm:text-base break-words">
                   <strong>Public Key (e, n):</strong> ({e}, {n})
                 </p>
-                <p className="text-[#FFF8D4]">
+                <p className="text-[#FFF8D4] text-sm sm:text-base break-words">
                   <strong>Private Key (d, n):</strong> ({d}, {n})
                 </p>
-                <p className="text-[#FFF8D4]/90">
+                <p className="text-[#FFF8D4]/90 text-sm sm:text-base">
                   <strong>Digit maksimal yang aman:</strong> {maxDigits} digit
                 </p>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
-                  <label className="block text-[#FFF8D4] mb-2 font-semibold">
+                  <label className="block text-[#FFF8D4] mb-2 font-semibold text-sm sm:text-base">
                     Ukuran Blok (digit):
                   </label>
                   <input
                     type="number"
                     value={blockSize}
                     onChange={(e) => setBlockSize(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087]"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087] text-sm sm:text-base"
                     placeholder={`Default: ${maxDigits}`}
                   />
-                  <p className="text-[#FFF8D4]/60 text-sm mt-2">
+                  <p className="text-[#FFF8D4]/60 text-xs sm:text-sm mt-2">
                     Kosongkan untuk menggunakan nilai default ({maxDigits}{' '}
                     digit)
                   </p>
@@ -480,10 +483,10 @@ export default function App() {
 
                 <button
                   onClick={handleStep3}
-                  className="w-full bg-[#A3B087] hover:bg-[#939D77] text-[#313647] font-bold py-3 px-6 rounded-lg transition-all duration-200 flex items-center justify-center"
+                  className="w-full bg-[#A3B087] hover:bg-[#939D77] text-[#313647] font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 flex items-center justify-center text-sm sm:text-base"
                 >
                   Lanjut ke Enkripsi
-                  <ArrowRight className="w-5 h-5 ml-2" />
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
                 </button>
               </div>
             </div>
@@ -492,32 +495,32 @@ export default function App() {
           {/* Step 4 */}
           {step === 4 && (
             <div>
-              <h2 className="text-2xl font-bold text-[#FFF8D4] mb-4 flex items-center">
-                <Lock className="w-6 h-6 mr-2 text-[#A3B087]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                <Lock className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />
                 Langkah 4: Enkripsi Pesan
               </h2>
-              <p className="text-[#FFF8D4]/80 mb-6">
+              <p className="text-[#FFF8D4]/80 mb-4 sm:mb-6 text-sm sm:text-base">
                 Masukkan pesan yang ingin Anda enkripsi.
               </p>
 
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
-                  <label className="block text-[#FFF8D4] mb-2 font-semibold">
+                  <label className="block text-[#FFF8D4] mb-2 font-semibold text-sm sm:text-base">
                     Pesan Plaintext:
                   </label>
                   <textarea
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087] h-32 resize-none"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-[#435663]/40 border border-[#A3B087]/40 rounded-lg text-[#FFF8D4] placeholder-[#FFF8D4]/40 focus:outline-none focus:ring-2 focus:ring-[#A3B087] h-32 resize-none text-sm sm:text-base"
                     placeholder="Masukkan pesan Anda di sini..."
                   />
                 </div>
 
                 <button
                   onClick={handleEncrypt}
-                  className="w-full bg-[#A3B087] hover:bg-[#939D77] text-[#313647] font-bold py-3 px-6 rounded-lg transition-all duration-200 flex items-center justify-center"
+                  className="w-full bg-[#A3B087] hover:bg-[#939D77] text-[#313647] font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 flex items-center justify-center text-sm sm:text-base"
                 >
-                  <Lock className="w-5 h-5 mr-2" />
+                  <Lock className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   Enkripsi Pesan
                 </button>
               </div>
@@ -527,71 +530,75 @@ export default function App() {
           {/* Step 5 */}
           {step === 5 && (
             <div>
-              <h2 className="text-2xl font-bold text-[#FFF8D4] mb-4 flex items-center">
-                <Unlock className="w-6 h-6 mr-2 text-[#A3B087]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                <Unlock className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />
                 Hasil Enkripsi & Dekripsi
               </h2>
 
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-[#FFF8D4] mb-4 flex items-center">
-                    <FileText className="w-6 h-6 mr-2 text-[#A3B087]" />
+                  <h3 className="text-base sm:text-lg font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                    <FileText className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />
                     Pesan Asli:
                   </h3>
-                  <div className="bg-[#435663]/30 p-4 rounded-lg">
-                    <p className="text-[#FFF8D4] break-words">{message}</p>
+                  <div className="bg-[#435663]/30 p-3 sm:p-4 rounded-lg">
+                    <p className="text-[#FFF8D4] break-words text-sm sm:text-base">
+                      {message}
+                    </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-[#FFF8D4] mb-4 flex items-center">
-                    <Hash className="w-6 h-6 mr-2 text-[#A3B087]" /> Blok
-                    Plaintext:
+                  <h3 className="text-base sm:text-lg font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                    <Hash className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />{' '}
+                    Blok Plaintext:
                   </h3>
-                  <div className="bg-[#435663]/30 p-4 rounded-lg">
-                    <p className="text-[#FFF8D4] break-words font-mono text-sm">
+                  <div className="bg-[#435663]/30 p-3 sm:p-4 rounded-lg">
+                    <p className="text-[#FFF8D4] break-words font-mono text-xs sm:text-sm">
                       {blocks.join(' ')}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-[#FFF8D4] mb-4 flex items-center">
-                    <Lock className="w-6 h-6 mr-2 text-[#A3B087]" /> Ciphertext
-                    (Terenkripsi):
+                  <h3 className="text-base sm:text-lg font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                    <Lock className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />{' '}
+                    Ciphertext (Terenkripsi):
                   </h3>
-                  <div className="bg-[#435663]/30 p-4 rounded-lg">
-                    <p className="text-[#FFF8D4] break-words font-mono text-sm">
+                  <div className="bg-[#435663]/30 p-3 sm:p-4 rounded-lg">
+                    <p className="text-[#FFF8D4] break-words font-mono text-xs sm:text-sm">
                       {encrypted.join(' ')}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-[#FFF8D4] mb-4 flex items-center">
-                    <Unlock className="w-6 h-6 mr-2 text-[#A3B087]" /> Blok
-                    Hasil Dekripsi:
+                  <h3 className="text-base sm:text-lg font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                    <Unlock className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />{' '}
+                    Blok Hasil Dekripsi:
                   </h3>
-                  <div className="bg-[#435663]/30 p-4 rounded-lg">
-                    <p className="text-[#FFF8D4] break-words font-mono text-sm">
+                  <div className="bg-[#435663]/30 p-3 sm:p-4 rounded-lg">
+                    <p className="text-[#FFF8D4] break-words font-mono text-xs sm:text-sm">
                       {decrypted.join(' ')}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-[#FFF8D4] mb-4 flex items-center">
-                    <Check className="w-6 h-6 mr-2 text-[#A3B087]" /> Plaintext
-                    Hasil Dekripsi:
+                  <h3 className="text-base sm:text-lg font-bold text-[#FFF8D4] mb-3 sm:mb-4 flex items-center">
+                    <Check className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />{' '}
+                    Plaintext Hasil Dekripsi:
                   </h3>
-                  <div className="bg-[#435663]/30 p-4 rounded-lg">
-                    <p className="text-[#FFF8D4] break-words">{plaintext}</p>
+                  <div className="bg-[#435663]/30 p-3 sm:p-4 rounded-lg">
+                    <p className="text-[#FFF8D4] break-words text-sm sm:text-base">
+                      {plaintext}
+                    </p>
                   </div>
                 </div>
 
                 <button
                   onClick={reset}
-                  className="w-full bg-[#313647] hover:bg-[#262B39] text-[#FFF8D4] font-bold py-3 px-6 rounded-lg transition-all duration-200"
+                  className="w-full bg-[#313647] hover:bg-[#262B39] text-[#FFF8D4] font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 text-sm sm:text-base"
                 >
                   Enkripsi Pesan Baru
                 </button>
@@ -601,10 +608,13 @@ export default function App() {
         </div>
 
         {/* Info Footer */}
-        <div className="mt-8 text-center text-[#FFF8D4]/70 text-sm">
-          <p className="flex items-center text-xl font-bold text-[#FFF8D4]">
-            <Zap className="w-6 h-6 ml-16 mr-2 text-[#A3B087]" /> Tips: Gunakan
-            bilangan prima yang lebih besar untuk keamanan yang lebih baik
+        <div className="mt-6 sm:mt-8 text-center text-[#FFF8D4]/70 text-xs sm:text-sm px-2">
+          <p className="flex items-center justify-center text-base sm:text-xl font-bold text-[#FFF8D4]">
+            <Zap className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-[#A3B087]" />
+            <span className="text-sm sm:text-xl">
+              Tips: Gunakan bilangan prima yang lebih besar untuk keamanan yang
+              lebih baik
+            </span>
           </p>
         </div>
       </div>
